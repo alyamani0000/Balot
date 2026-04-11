@@ -342,6 +342,16 @@ body {
 <script>
 let S = { lanaTotal:0, lahmTotal:0, target:152, rounds:[], roundNum:1, s5050:false };
 const $ = id => document.getElementById(id);
+let lastFocused = 'lanaIn';
+
+// ══ WAKE LOCK ══
+async function requestWakeLock(){
+  try { if('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState==='visible') requestWakeLock();
+});
+requestWakeLock();
 
 function getLana(){ return parseInt($('lanaIn').value)||0; }
 function getLahm(){ return parseInt($('lahmIn').value)||0; }
@@ -362,18 +372,16 @@ function calculate(){
   S.rounds.push({lana, lahm});
   S.roundNum++;
 
-  // صفّر الخانتين
   $('lanaIn').value='';
   $('lahmIn').value='';
   onInput();
-
   bump('lanaTotal');
   bump('lahmTotal');
   renderScore();
   renderHistory();
 
-  // ← التركيز يروح على "لنا" والكيبورد يفضل ظاهر
-  $('lanaIn').focus();
+  // الفوكس يروح لآخر خانة استخدمها
+  $(lastFocused).focus();
 
   if(S.lanaTotal>=S.target||S.lahmTotal>=S.target) setTimeout(showWin,400);
 }
@@ -447,6 +455,7 @@ function newGame(){
   $('btn5050').classList.remove('active');
   $('lanaIn').value='';
   $('lahmIn').value='';
+  lastFocused='lanaIn';
   onInput(); renderScore(); renderHistory();
   showToast('🎮 لعبة جديدة!');
 }
@@ -467,18 +476,20 @@ $('btn5050').addEventListener('click', toggle5050);
 $('lanaIn').addEventListener('input', onInput);
 $('lahmIn').addEventListener('input', onInput);
 
-// لما تضغط "التالي" على الكيبورد تنتقل من لنا لـ لهم
+// تتبع آخر خانة
+$('lanaIn').addEventListener('focus', ()=>{ lastFocused='lanaIn'; });
+$('lahmIn').addEventListener('focus', ()=>{ lastFocused='lahmIn'; });
+
+// التالي على الكيبورد
 $('lanaIn').addEventListener('keydown', e=>{
-  if(e.key==='Enter'||e.key==='Next'){ e.preventDefault(); $('lahmIn').focus(); }
+  if(e.key==='Enter'){ e.preventDefault(); lastFocused='lahmIn'; $('lahmIn').focus(); }
 });
 $('lahmIn').addEventListener('keydown', e=>{
-  if(e.key==='Enter'||e.key==='Next'){ e.preventDefault(); calculate(); }
+  if(e.key==='Enter'){ e.preventDefault(); calculate(); }
 });
 
 renderScore();
 renderHistory();
-
-// افتح الكيبورد تلقائياً على لنا
 setTimeout(()=>{ $('lanaIn').focus(); }, 300);
 </script>
 </body>
