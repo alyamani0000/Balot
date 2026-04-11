@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<title>بلوت</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { height: 100%; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #F0EDE8;
+  color: #1A1A1A;
+  max-width: 430px;
+  margin: 0 auto;
+  /* ثابت — الكيبورد ما يدفع المحتوى */
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══ HEADER ══ */
+.header {
+  background: #F0EDE8;
+  padding: 14px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.logo { font-size: 22px; font-weight: 900; }
+.logo span { color: #1A6B3C; }
+.hbtns { display:flex; gap:8px; }
+.hbtn {
+  border:none; border-radius:20px; padding:8px 16px;
+  font-family:'Tajawal',sans-serif; font-size:12px; font-weight:800; cursor:pointer;
+}
+.hbtn-undo { background:#FDECEA; color:#C0392B; }
+.hbtn-new  { background:#1A1A1A; color:#fff; }
+.hbtn:active { opacity:.7; }
+
+/* ══ MAIN CARD ══ */
+.main-card {
+  background: #fff;
+  margin: 0 14px 10px;
+  border-radius: 26px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  border: 1px solid #EAE7E1;
+  flex-shrink: 0;
+}
+
+/* ══ SCORES ══ */
+.scores-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.team { text-align:center; flex:1; }
+.team-name {
+  font-size:11px; font-weight:800; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:2px;
+}
+.team.lana .team-name { color:#1A6B3C; }
+.team.lahm .team-name { color:#C0392B; }
+.team-score {
+  font-size:64px; font-weight:900; line-height:1; letter-spacing:-3px;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.team.lana .team-score { color:#1A6B3C; }
+.team.lahm .team-score { color:#C0392B; }
+.team-score.bump { transform:scale(1.15); }
+
+.score-mid {
+  display:flex; flex-direction:column; align-items:center; gap:4px; padding:0 8px;
+}
+.vs-circle {
+  width:36px; height:36px; border-radius:50%;
+  background:#F0EDE8; border:1px solid #EAE7E1;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:900; color:#bbb; letter-spacing:1px;
+}
+.round-lbl { font-size:10px; font-weight:700; color:#ccc; }
+
+/* ══ PROGRESS ══ */
+.progress-wrap {
+  background:#F0EDE8; border-radius:6px; height:5px;
+  overflow:hidden; border:1px solid #EAE7E1; margin-bottom:5px;
+}
+.progress-fill {
+  height:100%; border-radius:6px;
+  background:linear-gradient(90deg,#1A6B3C,#52d68a);
+  transition:width .5s ease;
+}
+.progress-labels {
+  display:flex; justify-content:space-between;
+  font-size:10px; color:#bbb; font-weight:700;
+}
+
+.divider { border:none; border-top:1px solid #F0EDE8; margin:14px 0; }
+
+/* ══ START ROW ══ */
+.start-row {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px;
+}
+.start-lbl { font-size:12px; font-weight:700; color:#aaa; }
+.btn-5050 {
+  background:#F0EDE8; border:2px solid #EAE7E1; border-radius:20px;
+  padding:6px 14px; font-family:'Tajawal',sans-serif;
+  font-size:12px; font-weight:800; color:#aaa; cursor:pointer; transition:all .2s;
+}
+.btn-5050.active { background:#1A6B3C; border-color:#1A6B3C; color:#fff; }
+
+/* ══ INPUT AREA ══ */
+.input-labels {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 4px; margin-bottom:6px;
+}
+.inp-lbl {
+  font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; flex:1; text-align:center;
+}
+.inp-lbl.lana { color:#1A6B3C; }
+.inp-lbl.lahm { color:#C0392B; }
+.inp-lbl.mid  { color:#ddd; font-size:10px; }
+
+.inputs-row {
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+}
+.score-input {
+  flex:1; text-align:center;
+  font-family:'Tajawal',sans-serif; font-size:32px; font-weight:900;
+  border:2px solid #EAE7E1; border-radius:14px;
+  padding:10px 6px; background:#F9F8F5; color:#1A1A1A;
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .2s, background .2s;
+  min-width:0;
+}
+#lanaIn:focus { border-color:#1A6B3C; background:#f0faf5; }
+#lahmIn:focus { border-color:#C0392B; background:#fdf0ef; }
+
+.sum-pill {
+  display:flex; flex-direction:column; align-items:center; gap:2px; min-width:42px;
+}
+.sum-val {
+  font-size:13px; font-weight:900; color:#ccc;
+  background:#F0EDE8; border:1px solid #EAE7E1;
+  border-radius:10px; padding:3px 7px; transition:all .2s;
+}
+.sum-val.ok   { color:#1A6B3C; border-color:#1A6B3C; background:#f0faf5; }
+.sum-val.over { color:#C0392B; border-color:#C0392B; background:#fdf0ef; }
+.sum-lbl { font-size:9px; color:#ccc; font-weight:700; }
+
+/* ══ CALC BUTTON ══ */
+.btn-calc {
+  width:100%; background:#1A1A1A; color:#fff;
+  border:none; border-radius:16px; padding:15px;
+  font-family:'Tajawal',sans-serif; font-size:18px; font-weight:900;
+  cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.12);
+  transition:all .15s;
+}
+.btn-calc:active { transform:scale(.97); opacity:.85; }
+
+/* ══ HISTORY — scrollable area at bottom ══ */
+.history-wrap {
+  flex:1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 14px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hist-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 4px 8px;
+}
+.hist-title { font-size:11px; font-weight:800; color:#bbb; letter-spacing:1.5px; text-transform:uppercase; }
+.hist-count {
+  background:#EAE7E1; padding:3px 10px; border-radius:20px;
+  font-size:11px; font-weight:700; color:#aaa;
+}
+.hist-cols {
+  display:flex; justify-content:space-between; padding:0 20px 8px;
+  font-size:11px; font-weight:800;
+}
+.c-lana { color:#1A6B3C; }
+.c-lahm { color:#C0392B; }
+.c-mid  { color:#ccc; }
+
+.hist-item {
+  background:#fff; border-radius:14px; padding:12px 20px;
+  margin-bottom:8px; display:flex; justify-content:space-between;
+  align-items:center; border:1px solid #EAE7E1;
+  animation:fadeIn .25s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+.h-score { font-size:22px; font-weight:900; flex:1; text-align:center; }
+.h-score.lana { color:#1A6B3C; }
+.h-score.lahm { color:#C0392B; }
+.h-mid { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.h-rnum { font-size:10px; color:#ddd; font-weight:700; }
+.h-badge {
+  font-size:10px; font-weight:800; padding:2px 8px;
+  border-radius:10px; letter-spacing:.3px;
+}
+.b-lana { background:#f0faf5; color:#1A6B3C; }
+.b-lahm { background:#fdf0ef; color:#C0392B; }
+.b-draw { background:#F0EDE8; color:#aaa; }
+
+/* ══ WIN OVERLAY ══ */
+.win-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  backdrop-filter:blur(10px); z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.win-overlay.show { opacity:1; pointer-events:all; }
+.win-card {
+  background:#fff; border-radius:28px; padding:40px 32px 34px;
+  text-align:center; width:82%; max-width:320px;
+  transform:scale(.8); transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.win-overlay.show .win-card { transform:scale(1); }
+.win-emoji { font-size:60px; margin-bottom:10px; }
+.win-title { font-size:24px; font-weight:900; margin-bottom:6px; }
+.win-sub   { font-size:14px; color:#aaa; font-weight:600; margin-bottom:24px; }
+.win-btn {
+  width:100%; background:#1A1A1A; color:#fff; border:none;
+  border-radius:16px; padding:15px;
+  font-family:'Tajawal',sans-serif; font-size:16px; font-weight:800; cursor:pointer;
+}
+
+/* ══ TOAST ══ */
+.toast {
+  position:fixed; bottom:24px; left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:#1A1A1A; color:#fff; padding:11px 22px;
+  border-radius:20px; font-size:13px; font-weight:700;
+  z-index:300; transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap; pointer-events:none;
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">بلو<span>ت</span></div>
+  <div class="hbtns">
+    <button class="hbtn hbtn-undo" id="btnUndo">↩ تراجع</button>
+    <button class="hbtn hbtn-new"  id="btnNew">🃏 جديدة</button>
+  </div>
+</div>
+
+<!-- MAIN CARD -->
+<div class="main-card">
+
+  <!-- Scores -->
+  <div class="scores-row">
+    <div class="team lana">
+      <div class="team-name">لنا</div>
+      <div class="team-score" id="lanaTotal">0</div>
+    </div>
+    <div class="score-mid">
+      <div class="vs-circle">VS</div>
+      <div class="round-lbl">دور <span id="roundNum">1</span></div>
+    </div>
+    <div class="team lahm">
+      <div class="team-name">لهم</div>
+      <div class="team-score" id="lahmTotal">0</div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="progress-labels">
+    <span id="pLana">0</span>
+    <span>الهدف 152</span>
+    <span id="pLahm">0</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 50/50 -->
+  <div class="start-row">
+    <span class="start-lbl">بداية اللعبة</span>
+    <button class="btn-5050" id="btn5050">ابدأ من 50 / 50</button>
+  </div>
+
+  <!-- Input labels -->
+  <div class="input-labels">
+    <span class="inp-lbl lana">لنا</span>
+    <span class="inp-lbl mid">+</span>
+    <span class="inp-lbl lahm">لهم</span>
+  </div>
+
+  <!-- Inputs -->
+  <div class="inputs-row">
+    <input class="score-input" id="lanaIn" type="number"
+           inputmode="numeric" pattern="[0-9]*" placeholder="0" min="0">
+    <div class="sum-pill">
+      <div class="sum-val" id="sumVal">0</div>
+      <div class="sum-lbl">مجموع</div>
+    </div>
+    <input class="score-input" id="lahmIn" type="number"
+           inputmode="numeric" pattern="[0-9]*" placeholder="0" min="0">
+  </div>
+
+  <!-- Calc button — داخل الكارت فوق الكيبورد -->
+  <button class="btn-calc" id="btnCalc">احسب ✓</button>
+
+</div>
+
+<!-- HISTORY — scrollable, الكيبورد يغطيه -->
+<div class="history-wrap" id="historyWrap">
+  <div class="hist-header">
+    <div class="hist-title">سجل الأدوار</div>
+    <div class="hist-count" id="histCount">0 دور</div>
+  </div>
+  <div class="hist-cols">
+    <span class="c-lana">لنا</span>
+    <span class="c-mid">#</span>
+    <span class="c-lahm">لهم</span>
+  </div>
+  <div id="histList"></div>
+</div>
+
+<!-- WIN -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-card">
+    <div class="win-emoji" id="winEmoji">🏆</div>
+    <div class="win-title" id="winTitle">فاز فريق لنا!</div>
+    <div class="win-sub"   id="winSub">أحسنتم</div>
+    <button class="win-btn" id="btnWinNew">لعبة جديدة 🎮</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let S = { lanaTotal:0, lahmTotal:0, target:152, rounds:[], roundNum:1, s5050:false };
+const $ = id => document.getElementById(id);
+
+function getLana(){ return parseInt($('lanaIn').value)||0; }
+function getLahm(){ return parseInt($('lahmIn').value)||0; }
+
+function onInput(){
+  const sum = getLana()+getLahm();
+  const v = $('sumVal');
+  v.textContent = sum;
+  v.className = 'sum-val'+(sum===S.target?' ok':sum>S.target?' over':'');
+}
+
+function calculate(){
+  const lana=getLana(), lahm=getLahm();
+  if(lana===0 && lahm===0){ showToast('⚠️ أدخل نقاط أولاً'); return; }
+
+  S.lanaTotal += lana;
+  S.lahmTotal += lahm;
+  S.rounds.push({lana, lahm});
+  S.roundNum++;
+
+  // صفّر الخانتين
+  $('lanaIn').value='';
+  $('lahmIn').value='';
+  onInput();
+
+  bump('lanaTotal');
+  bump('lahmTotal');
+  renderScore();
+  renderHistory();
+
+  // ← التركيز يروح على "لنا" والكيبورد يفضل ظاهر
+  $('lanaIn').focus();
+
+  if(S.lanaTotal>=S.target||S.lahmTotal>=S.target) setTimeout(showWin,400);
+}
+
+function bump(id){
+  const el=$(id);
+  el.classList.add('bump');
+  setTimeout(()=>el.classList.remove('bump'),350);
+}
+
+function renderScore(){
+  $('lanaTotal').textContent = S.lanaTotal;
+  $('lahmTotal').textContent = S.lahmTotal;
+  $('roundNum').textContent  = S.roundNum;
+  $('pLana').textContent     = S.lanaTotal;
+  $('pLahm').textContent     = S.lahmTotal;
+  const pct = Math.min((Math.max(S.lanaTotal,S.lahmTotal)/S.target)*100,100);
+  $('progressBar').style.width = pct+'%';
+}
+
+function renderHistory(){
+  const list=$('histList');
+  list.innerHTML='';
+  [...S.rounds].reverse().forEach((r,i)=>{
+    const rNum = S.rounds.length-i;
+    const el = document.createElement('div');
+    el.className='hist-item';
+    let cls,txt;
+    if(r.lana>r.lahm){cls='b-lana';txt='لنا ↑';}
+    else if(r.lahm>r.lana){cls='b-lahm';txt='لهم ↑';}
+    else{cls='b-draw';txt='تعادل';}
+    el.innerHTML=`
+      <div class="h-score lana">${r.lana}</div>
+      <div class="h-mid">
+        <div class="h-rnum">${rNum}</div>
+        <div class="h-badge ${cls}">${txt}</div>
+      </div>
+      <div class="h-score lahm">${r.lahm}</div>`;
+    list.appendChild(el);
+  });
+  $('histCount').textContent = S.rounds.length+' دور';
+}
+
+function undoLast(){
+  if(!S.rounds.length){ showToast('لا يوجد شيء للتراجع عنه'); return; }
+  const last=S.rounds.pop();
+  S.lanaTotal-=last.lana;
+  S.lahmTotal-=last.lahm;
+  S.roundNum--;
+  renderScore(); renderHistory();
+  showToast('↩ تم التراجع عن الدور الأخير');
+}
+
+function toggle5050(){
+  if(S.rounds.length>0){ showToast('⚠️ لا تقدر تغيّر البداية بعد ما بدأت'); return; }
+  S.s5050=!S.s5050;
+  S.lanaTotal=S.s5050?50:0;
+  S.lahmTotal=S.s5050?50:0;
+  $('btn5050').classList.toggle('active',S.s5050);
+  renderScore();
+  showToast(S.s5050?'✅ البداية من 50 / 50':'↩ البداية من 0 / 0');
+}
+
+function showWin(){
+  const lana=S.lanaTotal,lahm=S.lahmTotal,lanaWon=lana>lahm;
+  $('winEmoji').textContent = lanaWon?'🏆':'😅';
+  $('winTitle').textContent = lanaWon?'فاز فريق لنا! 🎉':'فاز فريق لهم!';
+  $('winSub').textContent   = `${lanaWon?lana:lahm} مقابل ${lanaWon?lahm:lana}`;
+  $('winOverlay').classList.add('show');
+}
+
+function newGame(){
+  $('winOverlay').classList.remove('show');
+  S={lanaTotal:0,lahmTotal:0,target:152,rounds:[],roundNum:1,s5050:false};
+  $('btn5050').classList.remove('active');
+  $('lanaIn').value='';
+  $('lahmIn').value='';
+  onInput(); renderScore(); renderHistory();
+  showToast('🎮 لعبة جديدة!');
+}
+
+function showToast(msg){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Event listeners
+$('btnUndo').addEventListener('click', undoLast);
+$('btnNew').addEventListener('click', newGame);
+$('btnCalc').addEventListener('click', calculate);
+$('btnWinNew').addEventListener('click', newGame);
+$('btn5050').addEventListener('click', toggle5050);
+$('lanaIn').addEventListener('input', onInput);
+$('lahmIn').addEventListener('input', onInput);
+
+// لما تضغط "التالي" على الكيبورد تنتقل من لنا لـ لهم
+$('lanaIn').addEventListener('keydown', e=>{
+  if(e.key==='Enter'||e.key==='Next'){ e.preventDefault(); $('lahmIn').focus(); }
+});
+$('lahmIn').addEventListener('keydown', e=>{
+  if(e.key==='Enter'||e.key==='Next'){ e.preventDefault(); calculate(); }
+});
+
+renderScore();
+renderHistory();
+
+// افتح الكيبورد تلقائياً على لنا
+setTimeout(()=>{ $('lanaIn').focus(); }, 300);
+</script>
+</body>
+</html>
