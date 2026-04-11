@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F0EDE8">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="wia:fullscreen" content="true">
+<meta name="wia:toolbar" content="false">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <title>بلوت</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -491,6 +497,11 @@ $('lahmIn').addEventListener('keydown', e=>{
 renderScore();
 renderHistory();
 setTimeout(()=>{ $('lanaIn').focus(); }, 300);
+
+// Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
 </body>
 </html>
