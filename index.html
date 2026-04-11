@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F0EDE8">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>بلوت</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +28,7 @@ body {
 /* ══ HEADER ══ */
 .header {
   background: #F0EDE8;
-  padding: 14px 20px 10px;
+  padding: 10px 20px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,7 +50,7 @@ body {
   background: #fff;
   margin: 0 14px 10px;
   border-radius: 26px;
-  padding: 20px 20px 18px;
+  padding: 16px 20px 16px;
   box-shadow: 0 4px 24px rgba(0,0,0,.08);
   border: 1px solid #EAE7E1;
   flex-shrink: 0;
@@ -60,7 +61,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .team { text-align:center; flex:1; }
 .team-name {
@@ -70,7 +71,7 @@ body {
 .team.lana .team-name { color:#1A6B3C; }
 .team.lahm .team-name { color:#C0392B; }
 .team-score {
-  font-size:64px; font-weight:900; line-height:1; letter-spacing:-3px;
+  font-size:56px; font-weight:900; line-height:1; letter-spacing:-3px;
   transition: transform .3s cubic-bezier(.34,1.56,.64,1);
 }
 .team.lana .team-score { color:#1A6B3C; }
@@ -103,7 +104,7 @@ body {
   font-size:10px; color:#bbb; font-weight:700;
 }
 
-.divider { border:none; border-top:1px solid #F0EDE8; margin:14px 0; }
+.divider { border:none; border-top:1px solid #F0EDE8; margin:10px 0; }
 
 /* ══ START ROW ══ */
 .start-row {
@@ -279,21 +280,12 @@ body {
     </div>
   </div>
 
-  <!-- Progress -->
-  <div class="progress-wrap">
-    <div class="progress-fill" id="progressBar" style="width:0%"></div>
-  </div>
-  <div class="progress-labels">
-    <span id="pLana">0</span>
-    <span>الهدف 152</span>
-    <span id="pLahm">0</span>
-  </div>
+  <!-- Progress removed -->
 
   <hr class="divider">
 
-  <!-- 50/50 -->
-  <div class="start-row">
-    <span class="start-lbl">بداية اللعبة</span>
+  <!-- 50/50 centered, no label -->
+  <div style="text-align:center; margin-bottom:14px;">
     <button class="btn-5050" id="btn5050">ابدأ من 50 / 50</button>
   </div>
 
@@ -396,10 +388,6 @@ function renderScore(){
   $('lanaTotal').textContent = S.lanaTotal;
   $('lahmTotal').textContent = S.lahmTotal;
   $('roundNum').textContent  = S.roundNum;
-  $('pLana').textContent     = S.lanaTotal;
-  $('pLahm').textContent     = S.lahmTotal;
-  const pct = Math.min((Math.max(S.lanaTotal,S.lahmTotal)/S.target)*100,100);
-  $('progressBar').style.width = pct+'%';
 }
 
 function renderHistory(){
