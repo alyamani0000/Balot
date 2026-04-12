@@ -1,4 +1,4 @@
-const CACHE = 'baloot-v1';
+const CACHE = 'baloot-v2';
 const FILES = ['./'];
 
 self.addEventListener('install', e => {
