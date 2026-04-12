@@ -449,8 +449,8 @@ function toggle5050(){
 
 function showWin(){
   const lana=S.lanaTotal,lahm=S.lahmTotal,lanaWon=lana>lahm;
-  $('winEmoji').textContent = lanaWon?'🏆':'😅';
-  $('winTitle').textContent = lanaWon?'فاز فريق لنا! 🎉':'فاز فريق لهم!';
+  $('winEmoji').textContent = lanaWon?'🏆':'😂';
+  $('winTitle').textContent = lanaWon?'فاز الفريق الأول! 🎉':'فازوا عليك يا غشيم يا أهبل 😂';
   $('winSub').textContent   = `${lanaWon?lana:lahm} مقابل ${lanaWon?lahm:lana}`;
   $('winOverlay').classList.add('show');
 }
