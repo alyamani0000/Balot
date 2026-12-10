@@ -244,6 +244,10 @@ body {
   border-radius:16px; padding:15px;
   font-family:'Tajawal',sans-serif; font-size:16px; font-weight:800; cursor:pointer;
 }
+.win-btn-view {
+  margin-top:10px; background:transparent; color:#1A1A1A;
+  border:1.5px solid #E2DED7;
+}
 
 /* ══ TOAST ══ */
 .toast {
@@ -261,7 +265,7 @@ body {
 
 <!-- HEADER -->
 <div class="header">
-  <div class="logo">بلو<span>ت</span><small class="ver">v4</small></div>
+  <div class="logo">بلو<span>ت</span><small class="ver">v5</small></div>
   <div class="hbtns">
     <button class="hbtn hbtn-undo" id="btnUndo">↩ تراجع</button>
     <button class="hbtn hbtn-new"  id="btnNew">🃏 جديدة</button>
@@ -341,6 +345,7 @@ body {
     <div class="win-title" id="winTitle">فاز فريق لنا!</div>
     <div class="win-sub"   id="winSub">أحسنتم</div>
     <button class="win-btn" id="btnWinNew">لعبة جديدة 🎮</button>
+    <button class="win-btn win-btn-view" id="btnWinView">عرض النتيجة</button>
   </div>
 </div>
 
@@ -464,9 +469,9 @@ function toggle5050(){
 
 function showWin(){
   const lana=S.lanaTotal,lahm=S.lahmTotal,lanaWon=lana>lahm;
-  $('winEmoji').textContent = lanaWon?'🏆':'😂';
-  $('winTitle').textContent = lanaWon?'فاز الفريق الأول! 🎉':'فازوا عليك يا غشيم يا أهبل 😂';
-  $('winSub').textContent   = `${lanaWon?lana:lahm} مقابل ${lanaWon?lahm:lana}`;
+  $('winEmoji').textContent = '🏆';
+  $('winTitle').textContent = lanaWon?'فاز فريق لنا':'فاز فريق لهم';
+  $('winSub').textContent   = `النتيجة النهائية: ${lanaWon?lana:lahm} مقابل ${lanaWon?lahm:lana}`;
   $('winOverlay').classList.add('show');
 }
 
@@ -493,6 +498,7 @@ $('btnUndo').addEventListener('click', undoLast);
 $('btnNew').addEventListener('click', newGame);
 $('btnCalc').addEventListener('click', calculate);
 $('btnWinNew').addEventListener('click', newGame);
+$('btnWinView').addEventListener('click', ()=>{ $('winOverlay').classList.remove('show'); });
 $('btn5050').addEventListener('click', toggle5050);
 $('lanaIn').addEventListener('input', onInput);
 $('lahmIn').addEventListener('input', onInput);
