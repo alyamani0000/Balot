@@ -239,6 +239,7 @@ body {
 .win-emoji { font-size:60px; margin-bottom:10px; }
 .win-title { font-size:24px; font-weight:900; margin-bottom:6px; }
 .win-sub   { font-size:14px; color:#aaa; font-weight:600; margin-bottom:24px; }
+.win-score { font-size:30px; font-weight:900; color:#1A1A1A; margin-top:8px; }
 .win-btn {
   width:100%; background:#1A1A1A; color:#fff; border:none;
   border-radius:16px; padding:15px;
@@ -265,7 +266,7 @@ body {
 
 <!-- HEADER -->
 <div class="header">
-  <div class="logo">بلو<span>ت</span><small class="ver">v5</small></div>
+  <div class="logo">بلو<span>ت</span><small class="ver">v1.4</small></div>
   <div class="hbtns">
     <button class="hbtn hbtn-undo" id="btnUndo">↩ تراجع</button>
     <button class="hbtn hbtn-new"  id="btnNew">🃏 جديدة</button>
@@ -470,8 +471,8 @@ function toggle5050(){
 function showWin(){
   const lana=S.lanaTotal,lahm=S.lahmTotal,lanaWon=lana>lahm;
   $('winEmoji').textContent = '🏆';
-  $('winTitle').textContent = lanaWon?'فاز فريق لنا':'فاز فريق لهم';
-  $('winSub').textContent   = `النتيجة النهائية: ${lanaWon?lana:lahm} مقابل ${lanaWon?lahm:lana}`;
+  $('winTitle').textContent = 'انتهت الصكّة';
+  $('winSub').innerHTML     = `الفوز لفريق ${lanaWon?'لنا':'لهم'}<div class="win-score">${lanaWon?lana:lahm} – ${lanaWon?lahm:lana}</div>`;
   $('winOverlay').classList.add('show');
 }
 
