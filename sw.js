@@ -1,5 +1,5 @@
-const CACHE = 'baloot-v2';
-const FILES = ['./'];
+const CACHE = 'baloot-v3';
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -7,14 +7,32 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ));
-  self.clients.claim();
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
+// Serve the cached copy immediately, refresh it from the network in the background
+function fromCacheThenUpdate(req, key) {
+  return caches.match(key || req, { ignoreSearch: true }).then(cached => {
+    const net = fetch(req).then(res => {
+      if (res.ok || res.type === 'opaque') {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(key || req, copy));
+      }
+      return res;
+    }).catch(() => cached);
+    return cached || net;
+  });
+}
+
 self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
-  );
+  if (e.request.method !== 'GET') return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fromCacheThenUpdate(e.request, './index.html'));
+  } else {
+    e.respondWith(fromCacheThenUpdate(e.request)); // includes Google Fonts
+  }
 });
